@@ -1,6 +1,6 @@
 image:
-  repository: ""
-  tag: ""
+  repository: "cgv-api"
+  tag: "latest"
   pullPolicy: IfNotPresent
 
 nameOverride: ""
@@ -29,7 +29,7 @@ ingress:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-  host: ""
+  host: "cgv-api.example.com"
   path: /
   pathType: Prefix
 
@@ -59,10 +59,10 @@ probes:
 config:
   username: "admin"
   database: "cgv"
-  writeUrl: ""
+  writeUrl: "mysql-write.cgv.svc.cluster.local"
   writePort: "3306"
-  readUrl: ""
+  readUrl: "mysql-read.cgv.svc.cluster.local"
   readPort: "3306"
 
 secret:
-  password: "iamroot0816"
+  password: ""

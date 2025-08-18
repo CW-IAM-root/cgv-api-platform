@@ -27,4 +27,4 @@ config:
   readPort: "3306"
 
 secret:
-  password: "qa-secure-password"
+  password: ""

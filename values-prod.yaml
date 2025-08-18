@@ -27,7 +27,7 @@ config:
   readPort: "3306"
 
 secret:
-  password: "prod-very-secure-password"
+  password: ""
 
 probes:
   startupProbe:
