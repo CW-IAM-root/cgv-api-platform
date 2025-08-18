@@ -16,7 +16,7 @@ resources:
     cpu: "500m"
 
 ingress:
-  host: "dev.cgv.kro.kr"
+  host: "dev.iamroot.kro.kr"
 
 config:
   username: "admin"
