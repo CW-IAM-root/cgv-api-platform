@@ -3,7 +3,7 @@ image:
   tag: "latest"
   pullPolicy: Always
 
-namespace: dev-app
+namespace: cgv-api
 
 replicaCount: 1
 
