@@ -34,13 +34,13 @@ ingress:
   pathType: Prefix
 
 probes:
-  startupProbe:
-    enabled: true
-    httpGet:
-      path: "/health/ready"
-      port: 8080
-    periodSeconds: 8
-    failureThreshold: 25
+  # startupProbe:
+  #   enabled: true
+  #   httpGet:
+  #     path: "/health/ready"
+  #     port: 8080
+  #   periodSeconds: 8
+  #   failureThreshold: 25
   livenessProbe:
     enabled: true
     httpGet:
