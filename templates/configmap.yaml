@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: {{ .Values.namespace }}
+  name: {{ include "cgv-api.fullname" . }}-config
+  labels:
+    {{- include "cgv-api.labels" . | nindent 4 }}
+    component: api-server
+data:
+  .env: |
+    USERNAME={{ .Values.config.username }}
+    DB={{ .Values.config.database }}
+    WRITE_URL={{ .Values.config.writeUrl }}
+    WRITE_PORT={{ .Values.config.writePort }}
+    READ_URL={{ .Values.config.readUrl }}
+    READ_PORT={{ .Values.config.readPort }}
+
+---
+{{/*
+Common labels
+*/}}
+{{- define "cgv-api.labels" -}}
+helm.sh/chart: {{ include "cgv-api.chart" . }}
+{{ include "cgv-api.selectorLabels" . }}
+{{- if .Chart.AppVersion }}
+app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+{{- end }}
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- end }}
+
+{{/*
+Selector labels
+*/}}
+{{- define "cgv-api.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "cgv-api.name" . }}
+app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+Create a default fully qualified app name.
+*/}}
+{{- define "cgv-api.fullname" -}}
+{{- if .Values.fullnameOverride }}
+{{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
+{{- else }}
+{{- $name := default .Chart.Name .Values.nameOverride }}
+{{- if contains $name .Release.Name }}
+{{- .Release.Name | trunc 63 | trimSuffix "-" }}
+{{- else }}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
+Expand the name of the chart.
+*/}}
+{{- define "cgv-api.name" -}}
+{{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
+{{- end }}
+
+{{/*
+Create chart name and version as used by the chart label.
+*/}}
+{{- define "cgv-api.chart" -}}
+{{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
+{{- end }}

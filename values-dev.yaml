@@ -1,0 +1,30 @@
+image:
+  repository: "732739477448.dkr.ecr.ap-northeast-2.amazonaws.com/dev-gitlab-repo"
+  tag: "latest"
+  pullPolicy: Always
+
+namespace: dev-app
+
+replicaCount: 1
+
+resources:
+  requests:
+    memory: "100Mi"
+    cpu: "100m"
+  limits:
+    memory: "200Mi"
+    cpu: "200m"
+
+ingress:
+  host: "dev.cgv.kro.kr"
+
+config:
+  username: "admin"
+  database: "cgv"
+  writeUrl: "iamroot-cgv-db-cluster.cluster-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
+  writePort: "3306"
+  readUrl: "iamroot-cgv-db-cluster.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
+  readPort: "3306"
+
+secret:
+  password: "iamroot0816"
