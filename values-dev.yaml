@@ -9,11 +9,11 @@ replicaCount: 1
 
 resources:
   requests:
-    memory: "100Mi"
-    cpu: "100m"
+    memory: "256Mi"
+    cpu: "250m"
   limits:
-    memory: "200Mi"
-    cpu: "200m"
+    memory: "512Mi"
+    cpu: "500m"
 
 ingress:
   host: "dev.cgv.kro.kr"

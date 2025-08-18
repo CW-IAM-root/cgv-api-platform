@@ -12,11 +12,11 @@ replicaCount: 1
 
 resources:
   requests:
-    memory: "100Mi"
-    cpu: "100m"
+    memory: "256Mi"
+    cpu: "250m"
   limits:
-    memory: "200Mi"
-    cpu: "200m"
+    memory: "512Mi"
+    cpu: "500m"
 
 service:
   type: ClusterIP
@@ -39,9 +39,9 @@ probes:
     httpGet:
       path: "/health/ready"
       port: 8080
-    initialDelaySeconds: 120
+    initialDelaySeconds: 180
     periodSeconds: 5
-    failureThreshold: 25
+    failureThreshold: 30
   livenessProbe:
     enabled: true
     httpGet:
