@@ -39,7 +39,7 @@ probes:
     httpGet:
       path: "/health/ready"
       port: 8080
-    periodSeconds: 5
+    periodSeconds: 8
     failureThreshold: 25
   livenessProbe:
     enabled: true
