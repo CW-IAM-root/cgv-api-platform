@@ -1,6 +1,6 @@
 image:
   repository: "732739477448.dkr.ecr.ap-northeast-2.amazonaws.com/dev-gitlab-repo"
-  tag: "latest"
+  tag: "1.0.0-250819-100716"
   pullPolicy: Always
 
 namespace: cgv-api
