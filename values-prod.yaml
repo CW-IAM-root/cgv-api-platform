@@ -51,3 +51,21 @@ probes:
       port: 8080
     periodSeconds: 10
     failureThreshold: 3
+
+hpa:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 60
+  targetMemoryUtilizationPercentage: 75
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      percentPolicy: 100
+      podsPolicy: 3
+      periodSeconds: 30
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      percentPolicy: 20
+      podsPolicy: 1
+      periodSeconds: 120

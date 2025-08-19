@@ -67,3 +67,21 @@ config:
 
 secret:
   password: ""
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 120
+      percentPolicy: 100
+      podsPolicy: 2
+      periodSeconds: 60
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      percentPolicy: 10
+      podsPolicy: 1
+      periodSeconds: 60

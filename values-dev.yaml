@@ -28,3 +28,10 @@ config:
 
 secret:
   password: "iamroot0816"
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
