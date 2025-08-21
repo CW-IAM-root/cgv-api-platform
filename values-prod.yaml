@@ -3,7 +3,7 @@ image:
   tag: "v1.1.5"
   pullPolicy: IfNotPresent
 
-namespace: prod-app
+namespace: cgv-api
 
 replicaCount: 3
 
@@ -20,7 +20,7 @@ ingress:
 
 config:
   username: "admin"
-  database: "cgv-prod"
+  database: "cgv"
   writeUrl: "iamroot-prod-db-rds.cluster-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   writePort: "3306"
   readUrl: "iamroot-prod-db-rds.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
