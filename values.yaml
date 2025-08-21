@@ -70,18 +70,18 @@ secret:
 
 hpa:
   enabled: true
-  minReplicas: 1
-  maxReplicas: 5
-  targetCPUUtilizationPercentage: 70
-  targetMemoryUtilizationPercentage: 80
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 60
+  targetMemoryUtilizationPercentage: 60
   behavior:
     scaleUp:
-      stabilizationWindowSeconds: 120
+      stabilizationWindowSeconds: 60
       percentPolicy: 100
-      podsPolicy: 2
-      periodSeconds: 60
+      podsPolicy: 3
+      periodSeconds: 10
     scaleDown:
-      stabilizationWindowSeconds: 300
-      percentPolicy: 10
+      stabilizationWindowSeconds: 60 # n초간 지표에서 최댓값을 기준으로 판단
+      percentPolicy: 20
       podsPolicy: 1
-      periodSeconds: 60
+      periodSeconds: 30

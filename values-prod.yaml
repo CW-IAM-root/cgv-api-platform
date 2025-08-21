@@ -54,10 +54,10 @@ probes:
 
 hpa:
   enabled: true
-  minReplicas: 3
-  maxReplicas: 10
+  minReplicas: 5
+  maxReplicas: 100
   targetCPUUtilizationPercentage: 60
-  targetMemoryUtilizationPercentage: 75
+  targetMemoryUtilizationPercentage: 60
   behavior:
     scaleUp:
       stabilizationWindowSeconds: 60
@@ -65,7 +65,7 @@ hpa:
       podsPolicy: 3
       periodSeconds: 30
     scaleDown:
-      stabilizationWindowSeconds: 300
+      stabilizationWindowSeconds: 60 # n초간 지표에서 최댓값을 기준으로 판단
       percentPolicy: 20
       podsPolicy: 1
-      periodSeconds: 120
+      periodSeconds: 30

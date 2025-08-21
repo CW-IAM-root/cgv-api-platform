@@ -26,9 +26,11 @@ config:
   writePort: "3306"
   readUrl: "iamroot-cgv-db-cluster.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   readPort: "3306"
+
   # ===== ElastiCache ===== #
   redisHost: "cgv-redis-cluster-gfbhur.serverless.apn2.cache.amazonaws.com"
   redisPort: "6379"
+  
   # ===== Kinesis ===== #
   # 백엔드가 사용할 Kinesis 스트림의 이름입니다.
   kinesisStreamName: "cgv-admissions-stream"
@@ -44,5 +46,5 @@ hpa:
   enabled: true
   minReplicas: 1
   maxReplicas: 3
-  targetCPUUtilizationPercentage: 70
-  targetMemoryUtilizationPercentage: 70
+  targetCPUUtilizationPercentage: 60
+  targetMemoryUtilizationPercentage: 60
