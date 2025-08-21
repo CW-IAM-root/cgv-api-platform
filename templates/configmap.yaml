@@ -14,6 +14,12 @@ data:
   READ_URL: {{ .Values.config.readUrl | quote }}
   READ_PORT: {{ .Values.config.readPort | quote }}
 
+  REDIS_HOST: {{ .Values.config.redisHost | quote }}
+  REDIS_PORT: {{ .Values.config.redisPort | quote }}
+  KINESIS_STREAM_NAME: {{ .Values.config.kinesisStreamName | quote }}
+  MAX_ACTIVE_SESSIONS: {{ .Values.config.maxActiveSessions | quote }}
+  SESSION_TIMEOUT_SECONDS: {{ .Values.config.sessionTimeoutSeconds | quote }}
+
 ---
 {{/*
 Common labels

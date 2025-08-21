@@ -15,6 +15,7 @@ spec:
       labels:
         {{- include "cgv-api.selectorLabels" . | nindent 8 }}
     spec:
+      serviceAccountName: {{ include "cgv-api.fullname" . }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"

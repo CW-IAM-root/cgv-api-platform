@@ -19,12 +19,23 @@ ingress:
   host: "dev.iamroot.kro.kr"
 
 config:
+# ===== RDS Aurora/MySQL ===== #
   username: "admin"
   database: "cgv"
   writeUrl: "iamroot-cgv-db-cluster.cluster-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   writePort: "3306"
   readUrl: "iamroot-cgv-db-cluster.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   readPort: "3306"
+  # ===== ElastiCache ===== #
+  redisHost: "cgv-redis-cluster-gfbhur.serverless.apn2.cache.amazonaws.com"
+  redisPort: "6379"
+  # ===== Kinesis ===== #
+  # 백엔드가 사용할 Kinesis 스트림의 이름입니다.
+  kinesisStreamName: "cgv-admissions-stream"
+  # 대기열 시스템의 최대 동시 활성 사용자 수입니다.
+  maxActiveSessions: "2"
+  # 활성 세션의 유효 시간(초)입니다.
+  sessionTimeoutSeconds: "30"
 
 secret:
   password: "iamroot0816"
@@ -34,4 +45,4 @@ hpa:
   minReplicas: 1
   maxReplicas: 3
   targetCPUUtilizationPercentage: 70
-  targetMemoryUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 70
