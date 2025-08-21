@@ -32,7 +32,7 @@ config:
   sessionTimeoutSeconds: "30"
 
 secret:
-  password: ""
+  password: "iamroot123"
 
 probes:
   startupProbe:
