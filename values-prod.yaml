@@ -59,7 +59,7 @@ probes:
 
 hpa:
   enabled: true
-  minReplicas: 5
+  minReplicas: 3
   maxReplicas: 100
   targetCPUUtilizationPercentage: 60
   targetMemoryUtilizationPercentage: 60
