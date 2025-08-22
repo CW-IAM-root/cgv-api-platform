@@ -21,9 +21,9 @@ ingress:
 config:
   username: "admin"
   database: "cgv"
-  writeUrl: "iamroot-prod-db-rds.cluster-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
+  writeUrl: "devops-eks-test-rds-1.cluster-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   writePort: "3306"
-  readUrl: "iamroot-prod-db-rds.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
+  readUrl: "devops-eks-test-rds-1.cluster-ro-cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   readPort: "3306"
   redisHost: "cgv-redis-cluster-gfbhur.serverless.apn2.cache.amazonaws.com"
   redisPort: "6379"
