@@ -1,6 +1,6 @@
 image:
   repository: "732739477448.dkr.ecr.ap-northeast-2.amazonaws.com/prod-cgv-api"
-  tag: "v1.1.5"
+  tag: ""
   pullPolicy: IfNotPresent
 
 namespace: cgv-api
