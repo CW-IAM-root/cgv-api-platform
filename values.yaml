@@ -1,6 +1,6 @@
 image:
   repository: "cgv-api"
-  tag: "latest"
+  tag: ""
   pullPolicy: IfNotPresent
 
 nameOverride: ""
