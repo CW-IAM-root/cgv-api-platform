@@ -16,7 +16,7 @@ resources:
     cpu: "1000m"
 
 ingress:
-  host: "cgv.kro.kr"
+  host: "api.peacemaker.kr"
 
 config:
   username: "admin"
