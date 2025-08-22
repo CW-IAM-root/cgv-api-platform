@@ -16,7 +16,7 @@ resources:
     cpu: "1500m"
 
 ingress:
-  host: "dev.iamroot.kro.kr"
+  host: "dev.api.peacemaker"
 
 config:
 # ===== RDS Aurora/MySQL ===== #
