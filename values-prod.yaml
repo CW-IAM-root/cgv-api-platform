@@ -61,16 +61,16 @@ hpa:
   enabled: true
   minReplicas: 6
   maxReplicas: 100
-  targetCPUUtilizationPercentage: 60
-  targetMemoryUtilizationPercentage: 60
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 70
   behavior:
     scaleUp:
-      stabilizationWindowSeconds: 60
+      stabilizationWindowSeconds: 120
       percentPolicy: 100
       podsPolicy: 4
-      periodSeconds: 20
+      periodSeconds: 60
     scaleDown:
-      stabilizationWindowSeconds: 60 # n초간 지표에서 최댓값을 기준으로 판단
+      stabilizationWindowSeconds: 120 # n초간 지표에서 최댓값을 기준으로 판단
       percentPolicy: 20
       podsPolicy: 1
       periodSeconds: 30
