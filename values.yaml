@@ -8,7 +8,7 @@ fullnameOverride: ""
 
 namespace: cgv-api
 
-replicaCount: 1
+replicaCount: 4
 
 resources:
   requests:
@@ -30,7 +30,10 @@ ingress:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/healthcheck-path: /health
-  host: "cgv-api.example.com"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-northeast-2:732739477448:certificate/5dcb8339-bce8-4653-a8cd-5f8f7ddba6ea
+  host: "api.peacemaker.kr"
   path: /
   pathType: Prefix
 
@@ -61,13 +64,26 @@ probes:
 config:
   username: "admin"
   database: "cgv"
-  writeUrl: "mysql-write.cgv.svc.cluster.local"
+  writeUrl: "iamroot-prod-db-rds-instance-1.cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   writePort: "3306"
-  readUrl: "mysql-read.cgv.svc.cluster.local"
+  readUrl: "iamroot-prod-db-rds-instance-1-ap-northeast-2a.cfucw40ewjht.ap-northeast-2.rds.amazonaws.com"
   readPort: "3306"
+  redisHost: "prod-cgv-redis-cluster-gfbhur.serverless.apn2.cache.amazonaws.com:6379"
+  redisPort: "6379"
+  kinesisStreamName: "prod-cgv-admissions-stream"
+  maxActiveSessions: "2"
+  sessionTimeoutSeconds: "30"
+
+  baseSessionsPerPod: "2"           # Pod당 기본 세션 수
+  maxTotalSessions: "50"            # 전체 최대 제한
+  enableDynamicScaling: "true"      # 동적 스케일링 활성화
+  fallbackPodCount: "4"             # K8s 연결 실패 시 Pod 수
+  kubernetesNamespace: "cgv-api"    # 네임스페이스
+  enableK8sDiscovery: "true"        # Pod Discovery 활성화
+
 
 secret:
-  password: ""
+  password: "iamroot0816"
 
 hpa:
   enabled: true
