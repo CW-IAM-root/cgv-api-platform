@@ -12,8 +12,8 @@ resources:
     memory: "400Mi"
     cpu: "250m"
   limits:
-    memory: "1Gi"
-    cpu: "1000m"
+    memory: "2Gi"
+    cpu: "1500m"
 
 ingress:
   host: "api.peacemaker.kr"
