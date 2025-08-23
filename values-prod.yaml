@@ -67,8 +67,8 @@ hpa:
     scaleUp:
       stabilizationWindowSeconds: 60
       percentPolicy: 100
-      podsPolicy: 3
-      periodSeconds: 30
+      podsPolicy: 4
+      periodSeconds: 20
     scaleDown:
       stabilizationWindowSeconds: 60 # n초간 지표에서 최댓값을 기준으로 판단
       percentPolicy: 20
